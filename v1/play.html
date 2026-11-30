@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b2a36">
+<title>港帆新城 Harbor Sail City</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#9fc3dc;font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{display:block}
+.hud{position:fixed;z-index:4;color:#fff;text-shadow:0 1px 3px #000c;pointer-events:none}
+#tr{top:10px;right:12px;text-align:right}
+#cash{font-size:26px;font-weight:700;color:#9ef08a;letter-spacing:.02em;-webkit-text-stroke:1px #0006}
+#done{font-size:12px;opacity:.85}
+#tools{pointer-events:auto;display:flex;gap:5px;justify-content:flex-end;margin-top:6px;align-items:center}
+#tools button{background:#0007;color:#fff;border:1px solid #fff5;border-radius:14px;padding:5px 10px;font-size:13px}
+#bval,#fps{font-size:11px;opacity:.85;min-width:32px;text-align:center}
+#mission{top:10px;left:50%;transform:translateX(-50%);background:#0008;border-radius:10px;padding:7px 14px;text-align:center;min-width:220px}
+#mt{font-size:15px;font-weight:600}#md{font-size:13px;opacity:.9}#mtime{font-size:18px;font-weight:700;color:#ffe08a}#mtime.warn{color:#ff6a5a}
+#toast{top:30%;left:50%;transform:translateX(-50%);font-size:22px;font-weight:700;opacity:0;transition:opacity .4s;background:#0007;padding:8px 18px;border-radius:10px;white-space:nowrap}
+#map{position:fixed;z-index:4;left:18px;bottom:18px;width:180px;height:180px;pointer-events:none;filter:drop-shadow(0 2px 6px #0008)}
+#keyhint{bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.85;background:#0005;padding:4px 10px;border-radius:8px}
+#joy{position:fixed;z-index:5;left:30px;bottom:40px;width:120px;height:120px;border-radius:50%;background:#ffffff22;border:2px solid #fff6;display:none;pointer-events:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffb}
+#pad{position:fixed;z-index:5;right:18px;bottom:24px;display:none;gap:12px;align-items:flex-end}
+#pad button{width:68px;height:68px;border-radius:50%;border:2px solid #fff8;background:#0006;color:#fff;font-size:17px;font-weight:700}
+#pad button.hot{background:#f0b818cc;color:#222}
+#bride{width:78px!important;height:78px!important}
+.touch #joy,.touch #pad{display:flex}.touch #joy{display:block}.touch #keyhint{display:none}
+.touch #map{left:10px;top:10px;bottom:auto;width:118px;height:118px}
+.touch #mission{top:136px;left:10px;transform:none;min-width:0;font-size:13px;text-align:left}
+.touch #cash{font-size:21px}
+#start{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:linear-gradient(#0009,#000c);color:#fff;text-align:center}
+#start>div{max-width:420px;padding:22px;line-height:1.65}
+#start h1{margin:0 0 4px;font-size:30px;letter-spacing:.12em}
+#start .q{display:inline-block;background:#f0b818;color:#222;border-radius:12px;padding:2px 10px;font-weight:700;font-size:13px}
+#start button{margin-top:14px;font-size:18px;padding:12px 34px;border-radius:26px;border:0;background:#f0b818;color:#222;font-weight:700}
+#start table{margin:10px auto;font-size:13px;text-align:left;border-collapse:collapse}#start td{padding:2px 8px;vertical-align:top}
+#loading{position:fixed;z-index:9;bottom:12px;right:14px;color:#fff;font-size:13px;text-shadow:0 1px 2px #000}
+.shot .hud,.shot #map,.shot #joy,.shot #pad,.shot #start,.shot #loading{display:none!important}
+.shot.showhud .hud,.shot.showhud #map{display:block!important}
+</style>
+</head>
+<body>
+<canvas id="map" width="360" height="360"></canvas>
+<div class="hud" id="mission"><div id="mt">取餐</div><div id="md"></div><div id="mtime"></div></div>
+<div class="hud" id="tr"><div id="cash">NT$ 0</div><div id="done"></div>
+  <div id="tools"><span id="fps"></span><button id="bminus" title="調暗">☀−</button><span id="bval">100%</span><button id="bplus" title="調亮">☀+</button><button id="qswitch"><span id="qname"></span> ⇄</button></div></div>
+<div class="hud" id="toast"></div>
+<div class="hud" id="keyhint"></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="pad"><button id="bjump">跳</button><button id="brun">跑</button><button id="bride">上車</button></div>
+<div id="start"><div><h1>港帆新城</h1><div style="opacity:.8;letter-spacing:.3em;font-size:12px">HARBOR SAIL CITY</div><br>
+<span class="q" id="qtag"></span>
+<p>你是港邊外送員。騎上黃色機車，到 <b style="color:#ffb21a">橘色光柱</b> 取餐，在時限內送到 <b style="color:#2ee06a">綠色光柱</b> 賺錢。地圖約方圓 2 公里：帆船館、海濱步道、漁港、小鎮與山丘。</p>
+<table id="ctl-desk"><tr><td>移動</td><td>WASD・Shift 跑・空白鍵 跳</td></tr><tr><td>視角</td><td>點畫面鎖定滑鼠後移動・滾輪拉近拉遠・C 切換距離</td></tr><tr><td>機車</td><td>E 上/下車・W 油門・S 煞車・A/D 轉向・Shift 加速</td></tr><tr><td>亮度</td><td>右上 ☀−／☀+（會記住）</td></tr></table>
+<table id="ctl-touch" style="display:none"><tr><td>移動</td><td>左半邊按住拖曳＝搖桿（推到底＝跑）</td></tr><tr><td>視角</td><td>右半邊拖曳</td></tr><tr><td>機車</td><td>右下「上車」，搖桿上推＝油門、左右＝轉向，「煞車」</td></tr></table>
+<button id="go">開始遊戲</button><div style="margin-top:10px;font-size:12px;opacity:.7"><a href="./" style="color:#fff">← 回版本選擇</a></div></div></div>
+<div id="loading"><span id="loadtxt">建構城市中…</span></div>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('q');var t=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+document.getElementById('qtag').textContent=(q==='mobile'||(!q&&(t||/Android|iPhone|Mobile/i.test(navigator.userAgent))))?'手機版':'5090 版';
+if(t){document.getElementById('ctl-desk').style.display='none';document.getElementById('ctl-touch').style.display='';}})();
+</script>
+<script type="module" src="./js/main.js?v=202611300948"></script>
+</body>
+</html>
