@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>港帆新城 Harbor Sail City — 選擇版本</title>
+<style>
+html,body{margin:0;min-height:100%;font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#fff;background:linear-gradient(160deg,#1d4f73,#0d2233 70%)}
+main{max-width:760px;margin:0 auto;padding:36px 20px;text-align:center}
+h1{font-size:40px;letter-spacing:.14em;margin:0}.en{letter-spacing:.4em;opacity:.7;font-size:13px;margin-bottom:22px}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+a.card{flex:1 1 280px;max-width:340px;text-decoration:none;color:#fff;background:#ffffff14;border:2px solid #ffffff30;border-radius:18px;padding:22px;text-align:left;transition:.2s}
+a.card:hover{background:#ffffff22}a.card.rec{border-color:#f0b818;box-shadow:0 0 0 3px #f0b81840}
+a.card h2{margin:0 0 6px;font-size:24px}a.card p{margin:4px 0;font-size:14px;opacity:.88;line-height:1.6}
+.badge{display:inline-block;background:#f0b818;color:#222;font-weight:700;border-radius:10px;padding:1px 9px;font-size:12px;margin-left:6px;vertical-align:middle}
+.go{margin-top:12px;display:inline-block;background:#f0b818;color:#222;font-weight:700;border-radius:20px;padding:8px 20px}
+small{display:block;margin-top:26px;opacity:.6;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body><main>
+<h1>港帆新城</h1><div class="en">HARBOR SAIL CITY</div>
+<div>港邊外送開放世界 · 方圓約 2 公里 · 帆船館 / 海濱步道 / 漁港 / 小鎮 / 山丘</div>
+<div id="auto" style="margin-top:12px;font-size:14px;opacity:.85"></div>
+<div class="cards">
+<a class="card" id="c-m" href="play.html?q=mobile"><h2>📱 手機版</h2><p>觸控搖桿＋按鈕，低多邊形 LOD、近距離繪製、無重度後製，目標 30+ fps（Pixel 等級手機）。</p><span class="go">開始 ▶</span></a>
+<a class="card" id="c-u" href="play.html?q=ultra"><h2>🖥️ 5090 版</h2><p>8K 陰影、GTAO 環境光遮蔽、水面即時反射、輕度 Bloom、2K 材質、密林與 12 公里視距。建議 RTX 4080/5090 級顯示卡。</p><span class="go">開始 ▶</span></a>
+</div>
+<small>網址參數：?q=mobile／?q=ultra 可直接進入。素材：Poly Haven CC0 材質；程式 three.js (MIT)、three-mesh-bvh (MIT)。</small>
+</main>
+<script>
+var q=new URLSearchParams(location.search).get('q');
+if(q==='mobile'||q==='ultra'){location.replace('play.html?q='+q);}
+var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
+document.getElementById(mob?'c-m':'c-u').classList.add('rec');
+document.getElementById(mob?'c-m':'c-u').querySelector('h2').insertAdjacentHTML('beforeend','<span class="badge">建議</span>');
+document.getElementById('auto').textContent='已自動偵測：'+(mob?'手機／觸控裝置 → 建議「手機版」':'桌機 → 建議「5090 版」');
+</script>
+</body></html>
