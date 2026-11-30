@@ -1,1 +1,4 @@
 Textures: Poly Haven CC0 (polyhaven.com): rocky_terrain_02, asphalt_02, granite_tile_04, wood_planks, aerial_grass_rock, concrete_pavers_02.
+timber_* : Poly Haven "plywood" (CC0). fabric_n2k : Poly Haven "fabric_pattern_07" normal (CC0).
+sky_1k.hdr / sky_2k.hdr : Poly Haven HDRI "kloofendal_48d_partly_cloudy_puresky" (CC0).
+waternormals.jpg : three.js examples texture (MIT).

@@ -22,8 +22,8 @@ small{display:block;margin-top:26px;opacity:.6;font-size:12px;line-height:1.6}
 <div>港邊外送開放世界 · 方圓約 2 公里 · 帆船館 / 海濱步道 / 漁港 / 小鎮 / 山丘</div>
 <div id="auto" style="margin-top:12px;font-size:14px;opacity:.85"></div>
 <div class="cards">
-<a class="card" id="c-m" href="play.html?q=mobile"><h2>📱 手機版</h2><p>觸控搖桿＋按鈕，低多邊形 LOD、近距離繪製、無重度後製，目標 30+ fps（Pixel 等級手機）。</p><span class="go">開始 ▶</span></a>
-<a class="card" id="c-u" href="play.html?q=ultra"><h2>🖥️ 5090 版</h2><p>8K 陰影、GTAO 環境光遮蔽、水面即時反射、輕度 Bloom、2K 材質、密林與 12 公里視距。建議 RTX 4080/5090 級顯示卡。</p><span class="go">開始 ▶</span></a>
+<a class="card" id="c-m" href="play.html?q=mobile"><h2>📱 手機版</h2><p>觸控搖桿＋按鈕，同一套 v2 素材的輕量 LOD、近距離繪製、無重度後製，目標 30+ fps（Pixel 等級手機）。</p><span class="go">開始 ▶</span></a>
+<a class="card" id="c-u" href="play.html?q=ultra"><h2>🖥️ 5090 版</h2><p>v2：骨架動畫角色、Poly Haven 掃描樹木與道具、HDRI 天空、8K 陰影＋GTAO、水面反射與浪花、📷 光追照片模式。建議 RTX 4080/5090 級顯示卡。</p><span class="go">開始 ▶</span></a>
 </div>
 <small>網址參數：?q=mobile／?q=ultra 可直接進入。素材：Poly Haven CC0 材質；程式 three.js (MIT)、three-mesh-bvh (MIT)。</small>
 </main>
@@ -35,4 +35,5 @@ document.getElementById(mob?'c-m':'c-u').classList.add('rec');
 document.getElementById(mob?'c-m':'c-u').querySelector('h2').insertAdjacentHTML('beforeend','<span class="badge">建議</span>');
 document.getElementById('auto').textContent='已自動偵測：'+(mob?'手機／觸控裝置 → 建議「手機版」':'桌機 → 建議「5090 版」');
 </script>
+<p style="text-align:center;opacity:.7;font-size:13px;margin:18px">舊版備份：<a href="v1/" style="color:inherit">v1</a></p>
 </body></html>
